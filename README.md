@@ -1,10 +1,11 @@
-# StreamDrop — Download
+# ORVYN — Independent Software Studio
 
-Public download page and privacy policy for **StreamDrop**, an Android video downloader by ORVYN Software Studio.
+Official website of **ORVYN Software Studio** — Technology, with Purpose.
+**StreamDrop** is one of our apps: a lightweight Android video downloader.
 
-- Website: https://banerd205.github.io/StreamDropOS-download/
-- Download latest APK: https://github.com/Banerd205/StreamDropOS-download/releases/latest
-- Privacy Policy: https://banerd205.github.io/StreamDropOS-download/privacy.html
-- ORVYN Telegram: https://t.me/OrvynOS
+- Website: https://banerd205.github.io/OrvynOS/
+- Download StreamDrop: https://github.com/Banerd205/OrvynOS/releases/latest
+- Privacy Policy: https://banerd205.github.io/OrvynOS/privacy.html
+- Telegram: https://t.me/OrvynOS
 
-This repository contains only the public website files and the compiled release APK (in Releases). The StreamDrop source code is private and is not published here.
+This repository contains only the public website files and the compiled release APK (in Releases). StreamDrop's source code is private and is not published here.
