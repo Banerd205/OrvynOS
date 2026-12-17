@@ -1,0 +1,2153 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ORVYN — StreamDrop Download</title>
+    <meta
+      name="description"
+      content="ORVYN builds thoughtful, lightweight software. Download StreamDrop for Android — paste a video link, pick a real resolution, download. Free, no login, files stay on your phone."
+    />
+    <meta name="theme-color" content="#050813" />
+    <meta property="og:title" content="ORVYN — StreamDrop Download" />
+    <meta
+      property="og:description"
+      content="Technology, with Purpose. StreamDrop is a lightweight Android video downloader from ORVYN. Free, no login, local-only storage."
+    />
+    <link rel="icon" type="image/png" href="icon.png" />
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #040710;
+        --bg-soft: #070c18;
+        --panel: rgba(13, 22, 41, 0.78);
+        --panel-solid: #0c1528;
+        --panel-2: rgba(18, 31, 57, 0.72);
+        --line: rgba(143, 177, 255, 0.16);
+        --line-strong: rgba(155, 190, 255, 0.34);
+        --text: #eef3ff;
+        --muted: #9aaac9;
+        --muted-2: #7384a5;
+        --blue: #5d8fff;
+        --blue-2: #91b8ff;
+        --ice: #dff0ff;
+        --mint: #8de7c8;
+        --green: #7be2a4;
+        --amber: #f3c777;
+        --radius: 22px;
+        --radius-sm: 14px;
+        --maxw: 1160px;
+        --shadow: 0 24px 70px rgba(0, 0, 0, 0.42);
+        --glow: 0 0 60px rgba(69, 122, 255, 0.34);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        overflow-x: hidden;
+        color: var(--text);
+        font-family: "Manrope", "Inter", -apple-system, BlinkMacSystemFont,
+          "Segoe UI", Roboto, "Noto Sans Myanmar", sans-serif;
+        line-height: 1.6;
+        background:
+          radial-gradient(1000px 560px at 80% -10%, rgba(63, 113, 255, 0.24), transparent 62%),
+          radial-gradient(760px 520px at 6% 28%, rgba(38, 91, 224, 0.14), transparent 66%),
+          radial-gradient(700px 420px at 55% 78%, rgba(44, 96, 232, 0.1), transparent 72%),
+          linear-gradient(180deg, #040710 0%, #050912 48%, #060b17 100%);
+      }
+
+      /* Quiet starfield, no images or external requests. */
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: -3;
+        pointer-events: none;
+        opacity: 0.65;
+        background-image:
+          radial-gradient(1.2px 1.2px at 12% 18%, rgba(255, 255, 255, 0.75), transparent 60%),
+          radial-gradient(1px 1px at 26% 8%, rgba(196, 218, 255, 0.7), transparent 60%),
+          radial-gradient(1.4px 1.4px at 39% 23%, rgba(255, 255, 255, 0.6), transparent 60%),
+          radial-gradient(1px 1px at 56% 12%, rgba(211, 228, 255, 0.65), transparent 60%),
+          radial-gradient(1.3px 1.3px at 68% 29%, rgba(255, 255, 255, 0.5), transparent 60%),
+          radial-gradient(1px 1px at 81% 15%, rgba(214, 232, 255, 0.7), transparent 60%),
+          radial-gradient(1.5px 1.5px at 91% 36%, rgba(255, 255, 255, 0.55), transparent 60%),
+          radial-gradient(1px 1px at 7% 52%, rgba(255, 255, 255, 0.42), transparent 60%),
+          radial-gradient(1.2px 1.2px at 34% 47%, rgba(201, 222, 255, 0.4), transparent 60%),
+          radial-gradient(1px 1px at 62% 56%, rgba(255, 255, 255, 0.36), transparent 60%),
+          radial-gradient(1.4px 1.4px at 87% 63%, rgba(255, 255, 255, 0.4), transparent 60%),
+          radial-gradient(1px 1px at 18% 72%, rgba(214, 231, 255, 0.36), transparent 60%),
+          radial-gradient(1.2px 1.2px at 48% 84%, rgba(255, 255, 255, 0.34), transparent 60%),
+          radial-gradient(1px 1px at 76% 88%, rgba(214, 231, 255, 0.32), transparent 60%);
+        background-size: 640px 620px;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      img,
+      svg {
+        display: block;
+      }
+
+      button {
+        font: inherit;
+      }
+
+      .skip-link {
+        position: absolute;
+        left: 16px;
+        top: -60px;
+        z-index: 100;
+        padding: 10px 16px;
+        border-radius: 999px;
+        background: var(--blue);
+        color: #fff;
+        font-weight: 700;
+        transition: top 0.2s ease;
+      }
+
+      .skip-link:focus {
+        top: 12px;
+      }
+
+      .wrap {
+        width: min(var(--maxw), calc(100% - 40px));
+        margin: 0 auto;
+      }
+
+      /* ---------- Header ---------- */
+
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        border-bottom: 1px solid transparent;
+        transition: background 0.25s ease, border-color 0.25s ease;
+      }
+
+      .site-header.scrolled {
+        background: rgba(4, 8, 17, 0.82);
+        border-bottom-color: var(--line);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+      }
+
+      .header-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 22px;
+        min-height: 78px;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        flex: 0 0 auto;
+      }
+
+      .brand .mark {
+        width: 38px;
+        height: 38px;
+        filter: drop-shadow(0 0 14px rgba(120, 170, 255, 0.45));
+      }
+
+      .brand-word {
+        font-size: 21px;
+        font-weight: 800;
+        letter-spacing: 0.19em;
+        line-height: 1;
+        color: #f5f8ff;
+      }
+
+      .nav {
+        display: flex;
+        align-items: center;
+        gap: 30px;
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 28px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .nav-links a {
+        position: relative;
+        color: #cfd9ef;
+        font-size: 14px;
+        font-weight: 600;
+        transition: color 0.2s ease;
+        padding: 7px 0;
+      }
+
+      .nav-links a::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 2px;
+        border-radius: 2px;
+        background: linear-gradient(90deg, var(--blue), var(--blue-2));
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 0.22s ease;
+      }
+
+      .nav-links a:hover,
+      .nav-links a:focus-visible,
+      .nav-links a.active {
+        color: #fff;
+      }
+
+      .nav-links a:hover::after,
+      .nav-links a:focus-visible::after,
+      .nav-links a.active::after {
+        transform: scaleX(1);
+      }
+
+      .nav-actions {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .ghost-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        height: 40px;
+        padding: 0 16px;
+        border: 1px solid var(--line-strong);
+        border-radius: 999px;
+        color: #e5edff;
+        background: rgba(12, 22, 42, 0.55);
+        font-size: 13px;
+        font-weight: 700;
+        transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+      }
+
+      .ghost-btn:hover,
+      .ghost-btn:focus-visible {
+        border-color: rgba(180, 208, 255, 0.62);
+        background: rgba(24, 42, 78, 0.7);
+        transform: translateY(-1px);
+      }
+
+      .ghost-btn svg {
+        width: 16px;
+        height: 16px;
+      }
+
+      .menu-toggle {
+        display: none;
+        width: 42px;
+        height: 42px;
+        padding: 0;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid var(--line-strong);
+        border-radius: 12px;
+        background: rgba(12, 22, 42, 0.65);
+        color: #e7efff;
+        cursor: pointer;
+      }
+
+      .menu-toggle svg {
+        width: 20px;
+        height: 20px;
+      }
+
+      /* ---------- Shared type + buttons ---------- */
+
+      main {
+        position: relative;
+        z-index: 1;
+      }
+
+      section {
+        scroll-margin-top: 92px;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin: 0 0 14px;
+        color: var(--blue-2);
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+      }
+
+      .eyebrow::before {
+        content: "";
+        width: 18px;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, var(--blue-2));
+      }
+
+      h1,
+      h2,
+      h3 {
+        margin: 0;
+        line-height: 1.12;
+        letter-spacing: -0.03em;
+      }
+
+      h1 {
+        font-size: clamp(42px, 6.2vw, 76px);
+        font-weight: 800;
+      }
+
+      h2 {
+        font-size: clamp(30px, 4vw, 46px);
+        font-weight: 800;
+      }
+
+      h3 {
+        font-size: 20px;
+        letter-spacing: -0.01em;
+        font-weight: 750;
+      }
+
+      .grad {
+        background: linear-gradient(110deg, #ffffff 5%, #b9d2ff 44%, #6f9dff 96%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+
+      .lead {
+        margin: 0;
+        color: var(--muted);
+        font-size: 16px;
+        line-height: 1.75;
+        max-width: 58ch;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        min-height: 50px;
+        padding: 0 24px;
+        border-radius: 999px;
+        border: 1px solid transparent;
+        font-size: 14px;
+        font-weight: 800;
+        letter-spacing: 0.01em;
+        cursor: pointer;
+        transition: transform 0.2s ease, box-shadow 0.2s ease,
+          background 0.2s ease, border-color 0.2s ease;
+      }
+
+      .btn svg {
+        width: 18px;
+        height: 18px;
+        flex: 0 0 auto;
+      }
+
+      .btn-primary {
+        color: #fff;
+        background: linear-gradient(135deg, #4f7fff 0%, #3664e8 55%, #2f55cc 100%);
+        box-shadow: 0 14px 34px rgba(48, 92, 224, 0.4),
+          inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      }
+
+      .btn-primary:hover,
+      .btn-primary:focus-visible {
+        transform: translateY(-2px);
+        box-shadow: 0 20px 42px rgba(48, 92, 224, 0.52),
+          inset 0 1px 0 rgba(255, 255, 255, 0.32);
+      }
+
+      .btn-secondary {
+        color: #e9f1ff;
+        border-color: var(--line-strong);
+        background: rgba(12, 22, 42, 0.48);
+      }
+
+      .btn-secondary:hover,
+      .btn-secondary:focus-visible {
+        transform: translateY(-2px);
+        border-color: rgba(185, 211, 255, 0.62);
+        background: rgba(24, 42, 78, 0.72);
+      }
+
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        border-radius: 999px;
+        padding: 4px 10px;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 0.04em;
+      }
+
+      .pill::before {
+        content: "";
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: currentColor;
+        box-shadow: 0 0 8px currentColor;
+      }
+
+      .pill.available {
+        color: var(--green);
+        background: rgba(84, 210, 143, 0.12);
+        border: 1px solid rgba(102, 226, 162, 0.28);
+      }
+
+      .pill.soon {
+        color: var(--amber);
+        background: rgba(226, 174, 85, 0.1);
+        border: 1px solid rgba(239, 192, 113, 0.25);
+      }
+
+      .pill.plain {
+        color: #b8cbff;
+        background: rgba(93, 143, 255, 0.12);
+        border: 1px solid rgba(124, 166, 255, 0.28);
+      }
+
+      .pill.plain::before {
+        display: none;
+      }
+
+      /* ---------- Hero ---------- */
+
+      .hero {
+        position: relative;
+        padding: 74px 0 108px;
+        overflow: hidden;
+      }
+
+      .hero::after {
+        content: "";
+        position: absolute;
+        left: 50%;
+        bottom: -330px;
+        width: min(1400px, 150vw);
+        height: 540px;
+        transform: translateX(-50%);
+        border-radius: 50%;
+        border-top: 1px solid rgba(153, 191, 255, 0.6);
+        background: radial-gradient(
+          closest-side,
+          rgba(84, 140, 255, 0.34),
+          rgba(37, 86, 205, 0.14) 46%,
+          transparent 74%
+        );
+        box-shadow: 0 -24px 100px rgba(64, 124, 255, 0.32);
+        pointer-events: none;
+        z-index: -1;
+      }
+
+      .hero-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+        align-items: center;
+        gap: 42px;
+      }
+
+      .hero-copy h1 {
+        max-width: 11ch;
+      }
+
+      .hero-copy .lead {
+        margin-top: 22px;
+        font-size: 17px;
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 14px;
+        margin-top: 32px;
+      }
+
+      .hero-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 18px;
+        margin: 22px 0 0;
+        padding: 0;
+        list-style: none;
+        color: var(--muted);
+        font-size: 12.5px;
+      }
+
+      .hero-meta li {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+      }
+
+      .hero-meta li::before {
+        content: "";
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: var(--blue-2);
+        box-shadow: 0 0 9px rgba(145, 184, 255, 0.9);
+      }
+
+      .hero-visual {
+        position: relative;
+        min-height: 460px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .orb-stage {
+        position: relative;
+        width: min(100%, 430px);
+        aspect-ratio: 1;
+        display: grid;
+        place-items: center;
+      }
+
+      .orb-glow {
+        position: absolute;
+        inset: 10%;
+        border-radius: 50%;
+        background: radial-gradient(
+          circle at 48% 42%,
+          rgba(114, 164, 255, 0.36),
+          rgba(35, 78, 190, 0.18) 42%,
+          transparent 70%
+        );
+        filter: blur(8px);
+      }
+
+      .orbit {
+        position: absolute;
+        border-radius: 50%;
+        border: 1px solid rgba(147, 183, 255, 0.2);
+        transform: rotate(-18deg);
+      }
+
+      .orbit.o1 {
+        width: 96%;
+        height: 58%;
+      }
+
+      .orbit.o2 {
+        width: 74%;
+        height: 44%;
+        transform: rotate(26deg);
+        border-color: rgba(143, 231, 200, 0.16);
+      }
+
+      .orbit::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 4%;
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #bcd5ff;
+        box-shadow: 0 0 14px 2px rgba(130, 177, 255, 0.9);
+      }
+
+      .orb-emblem {
+        position: relative;
+        width: 70%;
+        height: 70%;
+        filter: drop-shadow(0 0 46px rgba(108, 158, 255, 0.42))
+          drop-shadow(0 24px 26px rgba(0, 0, 0, 0.42));
+        animation: float 7s ease-in-out infinite;
+      }
+
+      .orb-emblem svg {
+        width: 100%;
+        height: 100%;
+      }
+
+      .floating-card {
+        position: absolute;
+        right: 0;
+        bottom: 12px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        width: min(270px, 86%);
+        padding: 12px 14px;
+        border-radius: 18px;
+        border: 1px solid var(--line-strong);
+        background: rgba(9, 17, 33, 0.86);
+        box-shadow: var(--shadow);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+      }
+
+      .floating-card img {
+        width: 42px;
+        height: 42px;
+        object-fit: contain;
+      }
+
+      .floating-card strong {
+        display: block;
+        font-size: 13.5px;
+      }
+
+      .floating-card span {
+        display: block;
+        color: var(--muted);
+        font-size: 11.5px;
+      }
+
+      .floating-card .pill {
+        margin-left: auto;
+      }
+
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-11px);
+        }
+      }
+
+      /* ---------- Section shell ---------- */
+
+      .section {
+        padding: 34px 0 44px;
+      }
+
+      .section-head {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 24px;
+        margin-bottom: 26px;
+      }
+
+      .section-head .lead {
+        max-width: 46ch;
+        margin-top: 12px;
+      }
+
+      .text-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: #a9c5ff;
+        font-size: 13px;
+        font-weight: 700;
+        white-space: nowrap;
+        transition: color 0.2s ease, gap 0.2s ease;
+      }
+
+      .text-link svg {
+        width: 16px;
+        height: 16px;
+      }
+
+      .text-link:hover,
+      .text-link:focus-visible {
+        color: #e2edff;
+        gap: 11px;
+      }
+
+      .panel {
+        position: relative;
+        border-radius: var(--radius);
+        border: 1px solid var(--line);
+        background:
+          linear-gradient(155deg, rgba(23, 38, 68, 0.84), rgba(9, 16, 31, 0.9) 62%);
+        box-shadow: var(--shadow);
+        overflow: hidden;
+      }
+
+      .panel::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background: radial-gradient(
+          520px 260px at 100% 0%,
+          rgba(82, 136, 255, 0.17),
+          transparent 70%
+        );
+      }
+
+      /* ---------- Download panel ---------- */
+
+      .download-panel {
+        display: grid;
+        grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+        gap: 0;
+      }
+
+      .download-intro {
+        position: relative;
+        padding: 34px 32px;
+        border-right: 1px solid var(--line);
+      }
+
+      .app-lockup {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+      }
+
+      .app-icon {
+        width: 72px;
+        height: 72px;
+        object-fit: contain;
+        filter: drop-shadow(0 12px 26px rgba(62, 107, 244, 0.4));
+      }
+
+      .app-lockup h3 {
+        font-size: 26px;
+      }
+
+      .app-lockup p {
+        margin: 4px 0 0;
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      .download-intro .lead {
+        margin-top: 18px;
+        font-size: 14.5px;
+      }
+
+      .feature-chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 22px 0 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .feature-chips li {
+        padding: 6px 11px;
+        border-radius: 999px;
+        border: 1px solid var(--line);
+        background: rgba(14, 26, 50, 0.6);
+        color: #c7d5f2;
+        font-size: 12px;
+        font-weight: 600;
+      }
+
+      .download-details {
+        position: relative;
+        padding: 34px 32px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 22px;
+      }
+
+      .detail-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .detail {
+        padding: 13px 14px;
+        border-radius: var(--radius-sm);
+        border: 1px solid var(--line);
+        background: rgba(7, 14, 28, 0.56);
+      }
+
+      .detail span {
+        display: block;
+        color: var(--muted-2);
+        font-size: 10.5px;
+        font-weight: 800;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .detail strong {
+        display: block;
+        margin-top: 4px;
+        color: #edf3ff;
+        font-size: 14px;
+        font-weight: 700;
+        word-break: break-word;
+      }
+
+      .detail.sha {
+        grid-column: 1 / -1;
+      }
+
+      .sha-row {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 10px;
+        margin-top: 4px;
+      }
+
+      .sha-row code {
+        color: #cfe0ff;
+        font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+        font-size: 11.5px;
+        line-height: 1.55;
+        word-break: break-all;
+      }
+
+      .copy-btn {
+        flex: 0 0 auto;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 9px;
+        border-radius: 9px;
+        border: 1px solid var(--line-strong);
+        background: rgba(20, 36, 68, 0.7);
+        color: #cfe0ff;
+        font-size: 11px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: background 0.2s ease, border-color 0.2s ease;
+      }
+
+      .copy-btn:hover,
+      .copy-btn:focus-visible {
+        background: rgba(34, 58, 108, 0.82);
+        border-color: rgba(188, 214, 255, 0.6);
+      }
+
+      .copy-btn svg {
+        width: 13px;
+        height: 13px;
+      }
+
+      .download-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .download-actions .btn {
+        flex: 1 1 230px;
+      }
+
+      .fine-print {
+        margin: 12px 0 0;
+        color: var(--muted-2);
+        font-size: 11.5px;
+        line-height: 1.6;
+      }
+
+      /* ---------- Products ---------- */
+
+      .product-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      .product-card {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        padding: 22px;
+        border-radius: var(--radius);
+        border: 1px solid var(--line);
+        background: linear-gradient(160deg, rgba(20, 34, 62, 0.76), rgba(8, 15, 29, 0.88));
+        transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+      }
+
+      .product-card:hover {
+        transform: translateY(-4px);
+        border-color: rgba(139, 178, 255, 0.35);
+        box-shadow: 0 22px 48px rgba(0, 0, 0, 0.35);
+      }
+
+      .product-top {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .product-icon {
+        display: grid;
+        place-items: center;
+        width: 54px;
+        height: 54px;
+        border-radius: 16px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18),
+          0 12px 26px rgba(0, 0, 0, 0.26);
+      }
+
+      .product-icon svg {
+        width: 25px;
+        height: 25px;
+        color: #fff;
+      }
+
+      .product-icon.streamdrop {
+        background: linear-gradient(145deg, #4d7cff, #2749b8);
+      }
+
+      .product-icon.localdrop {
+        background: linear-gradient(145deg, #7a8cff, #3b47bd);
+      }
+
+      .product-icon.player {
+        background: linear-gradient(145deg, #9a6bff, #5d35c8);
+      }
+
+      .product-card h3 {
+        font-size: 19px;
+      }
+
+      .product-card p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 13.5px;
+        line-height: 1.65;
+      }
+
+      .product-foot {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-top: auto;
+        padding-top: 4px;
+      }
+
+      .mini-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        color: #cfe0ff;
+        font-size: 12.5px;
+        font-weight: 750;
+      }
+
+      .mini-link:hover,
+      .mini-link:focus-visible {
+        color: #fff;
+      }
+
+      .mini-link svg {
+        width: 15px;
+        height: 15px;
+        transition: transform 0.2s ease;
+      }
+
+      .mini-link:hover svg {
+        transform: translateX(3px);
+      }
+
+      .disabled-link {
+        color: var(--muted-2);
+        font-size: 12px;
+        font-weight: 650;
+      }
+
+      /* ---------- About ---------- */
+
+      .about-panel {
+        display: grid;
+        grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+        gap: 30px;
+        padding: 34px 32px;
+      }
+
+      .about-copy .lead {
+        margin-top: 18px;
+        font-size: 14.5px;
+      }
+
+      .about-copy .lead + .lead {
+        margin-top: 12px;
+      }
+
+      .about-values {
+        display: grid;
+        gap: 14px;
+        align-content: start;
+      }
+
+      .value {
+        display: flex;
+        gap: 14px;
+        padding: 14px;
+        border-radius: var(--radius-sm);
+        border: 1px solid var(--line);
+        background: rgba(7, 14, 28, 0.48);
+      }
+
+      .value-icon {
+        flex: 0 0 auto;
+        display: grid;
+        place-items: center;
+        width: 38px;
+        height: 38px;
+        border-radius: 12px;
+        border: 1px solid rgba(147, 190, 255, 0.22);
+        background: rgba(69, 121, 255, 0.14);
+        color: #a9c9ff;
+      }
+
+      .value-icon svg {
+        width: 19px;
+        height: 19px;
+      }
+
+      .value h4 {
+        margin: 0 0 3px;
+        font-size: 13.5px;
+        font-weight: 800;
+      }
+
+      .value p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 12.5px;
+        line-height: 1.55;
+      }
+
+      /* ---------- Privacy ---------- */
+
+      .privacy-panel {
+        display: grid;
+        grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+        gap: 30px;
+        padding: 34px 32px;
+        align-items: center;
+      }
+
+      .privacy-copy .lead {
+        margin-top: 16px;
+        font-size: 14px;
+      }
+
+      .privacy-copy .lead + .lead {
+        margin-top: 10px;
+      }
+
+      .privacy-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 24px;
+      }
+
+      .privacy-shield {
+        position: relative;
+        padding: 26px 22px;
+        border-radius: var(--radius);
+        border: 1px solid var(--line);
+        background: radial-gradient(
+            300px 190px at 50% 10%,
+            rgba(81, 136, 255, 0.2),
+            transparent 70%
+          ),
+          rgba(6, 13, 27, 0.58);
+        text-align: center;
+        overflow: hidden;
+      }
+
+      .privacy-shield .shield-wrap {
+        position: relative;
+        width: 108px;
+        height: 108px;
+        margin: 0 auto 14px;
+        display: grid;
+        place-items: center;
+      }
+
+      .privacy-shield .shield-ring {
+        position: absolute;
+        inset: -4px;
+        border-radius: 50%;
+        border: 1px solid rgba(147, 190, 255, 0.24);
+        transform: rotate(-18deg) scaleY(0.6);
+      }
+
+      .privacy-shield .shield-ring.r2 {
+        transform: rotate(32deg) scaleY(0.72);
+        border-color: rgba(141, 231, 200, 0.16);
+      }
+
+      .shield-badge {
+        display: grid;
+        place-items: center;
+        width: 68px;
+        height: 68px;
+        border-radius: 22px;
+        border: 1px solid rgba(169, 205, 255, 0.45);
+        background: linear-gradient(155deg, #a7c7ff, #4c79f0 68%);
+        color: #07122b;
+        box-shadow: 0 14px 36px rgba(60, 110, 244, 0.38);
+      }
+
+      .shield-badge svg {
+        width: 32px;
+        height: 32px;
+        color: #fff;
+      }
+
+      .privacy-shield h3 {
+        font-size: 17px;
+      }
+
+      .privacy-shield p {
+        margin: 7px auto 0;
+        max-width: 34ch;
+        color: var(--muted);
+        font-size: 12.5px;
+        line-height: 1.6;
+      }
+
+      .trust-list {
+        display: grid;
+        gap: 8px;
+        margin: 18px 0 0;
+        padding: 0;
+        list-style: none;
+        text-align: left;
+      }
+
+      .trust-list li {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        padding: 9px 11px;
+        border-radius: 12px;
+        border: 1px solid var(--line);
+        background: rgba(7, 14, 28, 0.46);
+        color: #c9d7f2;
+        font-size: 12px;
+      }
+
+      .trust-list svg {
+        flex: 0 0 auto;
+        width: 15px;
+        height: 15px;
+        color: var(--mint);
+      }
+
+      /* ---------- Contact + footer ---------- */
+
+      .contact-panel {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 26px;
+        padding: 30px 32px;
+      }
+
+      .contact-panel .lead {
+        margin-top: 10px;
+        font-size: 14px;
+      }
+
+      .contact-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        flex: 0 0 auto;
+      }
+
+      .site-footer {
+        margin-top: 34px;
+        border-top: 1px solid var(--line);
+        background: rgba(3, 6, 13, 0.55);
+      }
+
+      .footer-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        padding: 26px 0 34px;
+        flex-wrap: wrap;
+      }
+
+      .footer-brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      .footer-brand .mark {
+        width: 26px;
+        height: 26px;
+        opacity: 0.9;
+      }
+
+      .footer-brand strong {
+        color: #dbe7ff;
+        letter-spacing: 0.12em;
+        font-size: 11.5px;
+      }
+
+      .footer-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 20px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      .footer-links a:hover,
+      .footer-links a:focus-visible {
+        color: #fff;
+      }
+
+      /* ---------- Reveal ---------- */
+
+      /* Content is always visible; reveal uses opacity only when motion is allowed. */
+      .js .reveal {
+        opacity: 0;
+        transform: translateY(16px);
+        transition: opacity 0.5s ease, transform 0.5s ease;
+      }
+
+      .js .reveal.visible,
+      .no-observer .reveal {
+        opacity: 1;
+        transform: none;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        .js .reveal {
+          opacity: 1;
+          transform: none;
+          transition: none;
+        }
+        .orb-emblem {
+          animation: none;
+        }
+      }
+
+      /* ---------- Responsive ---------- */
+
+      @media (max-width: 980px) {
+        .hero {
+          padding-top: 46px;
+        }
+        .hero-grid,
+        .about-panel,
+        .privacy-panel {
+          grid-template-columns: 1fr;
+        }
+        .hero-copy h1 {
+          max-width: 14ch;
+        }
+        .hero-visual {
+          min-height: 360px;
+        }
+        .orb-stage {
+          width: min(100%, 360px);
+        }
+        .product-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .download-panel {
+          grid-template-columns: 1fr;
+        }
+        .download-intro {
+          border-right: 0;
+          border-bottom: 1px solid var(--line);
+        }
+      }
+
+      @media (max-width: 760px) {
+        .nav {
+          gap: 12px;
+        }
+        .menu-toggle {
+          display: inline-flex;
+        }
+        .nav-links {
+          position: absolute;
+          left: 20px;
+          right: 20px;
+          top: 72px;
+          flex-direction: column;
+          align-items: stretch;
+          gap: 2px;
+          padding: 10px;
+          border-radius: 18px;
+          border: 1px solid var(--line-strong);
+          background: rgba(6, 12, 24, 0.97);
+          box-shadow: var(--shadow);
+          backdrop-filter: blur(18px);
+          -webkit-backdrop-filter: blur(18px);
+          display: none;
+        }
+        .nav-links.open {
+          display: flex;
+        }
+        .nav-links a {
+          display: block;
+          padding: 11px 12px;
+          border-radius: 10px;
+        }
+        .nav-links a::after {
+          display: none;
+        }
+        .nav-links a:hover {
+          background: rgba(93, 143, 255, 0.12);
+        }
+        .header-inner {
+          min-height: 68px;
+        }
+        .nav-actions .ghost-btn span {
+          display: none;
+        }
+        .nav-actions .ghost-btn {
+          width: 42px;
+          padding: 0;
+        }
+        .floating-card {
+          right: 50%;
+          transform: translateX(50%);
+          bottom: 0;
+        }
+        .section-head {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 10px;
+        }
+        .product-grid {
+          grid-template-columns: 1fr;
+        }
+        .contact-panel {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+        .hero-meta {
+          line-height: 1.7;
+        }
+      }
+
+      @media (max-width: 520px) {
+        .wrap {
+          width: min(var(--maxw), calc(100% - 28px));
+        }
+        .hero {
+          padding: 36px 0 84px;
+        }
+        .hero-actions .btn,
+        .download-actions .btn,
+        .privacy-actions .btn,
+        .contact-actions .btn {
+          width: 100%;
+        }
+        .download-intro,
+        .download-details,
+        .about-panel,
+        .privacy-panel,
+        .contact-panel {
+          padding: 24px 20px;
+        }
+        .detail-grid {
+          grid-template-columns: 1fr;
+        }
+        .brand-word {
+          font-size: 18px;
+        }
+        .orb-stage {
+          width: min(100%, 300px);
+        }
+        .hero-visual {
+          min-height: 330px;
+        }
+        .section {
+          padding: 24px 0 34px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Shared ORVYN mark (defined once, reused inline). -->
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="orvyn-a" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#ffffff" />
+          <stop offset="0.48" stop-color="#e3ecff" />
+          <stop offset="1" stop-color="#7fa4ff" />
+        </linearGradient>
+        <linearGradient id="orvyn-star" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#d9fff2" />
+          <stop offset="1" stop-color="#78dfbd" />
+        </linearGradient>
+        <symbol id="orvyn-mark" viewBox="0 0 120 120">
+          <g transform="rotate(45 60 60)">
+            <rect
+              x="27"
+              y="27"
+              width="66"
+              height="66"
+              rx="20"
+              fill="none"
+              stroke="url(#orvyn-a)"
+              stroke-width="13"
+            />
+          </g>
+          <path
+            d="M60 36 C62.4 49.5 70.5 57.6 84 60 C70.5 62.4 62.4 70.5 60 84 C57.6 70.5 49.5 62.4 36 60 C49.5 57.6 57.6 49.5 60 36 Z"
+            fill="url(#orvyn-star)"
+          />
+        </symbol>
+      </defs>
+    </svg>
+
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header" id="top">
+      <div class="wrap header-inner">
+        <a class="brand" href="#top" aria-label="ORVYN home">
+          <svg class="mark" aria-hidden="true"><use href="#orvyn-mark" /></svg>
+          <span class="brand-word">ORVYN</span>
+        </a>
+
+        <nav class="nav" aria-label="Primary">
+          <ul class="nav-links" id="nav-links">
+            <li><a href="#top" class="active">Home</a></li>
+            <li><a href="#products">Products</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#privacy">Privacy &amp; Policy</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+          <div class="nav-actions">
+            <a
+              class="ghost-btn"
+              href="https://github.com/Banerd205/StreamDropOS-download"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="StreamDrop on GitHub"
+            >
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.54-3.88-1.54-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.09 1.77 1.2 1.77 1.2 1.03 1.77 2.7 1.26 3.36.97.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.2-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.75.81 1.2 1.83 1.2 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5Z" />
+              </svg>
+              <span>GitHub</span>
+            </a>
+            <button
+              class="menu-toggle"
+              id="menu-toggle"
+              type="button"
+              aria-label="Open menu"
+              aria-controls="nav-links"
+              aria-expanded="false"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                <path d="M4 7h16M4 12h16M4 17h16" />
+              </svg>
+            </button>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- Hero -->
+      <section class="hero" id="home">
+        <div class="wrap hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">Independent software studio</p>
+            <h1>Technology, <span class="grad">with Purpose.</span></h1>
+            <p class="lead">
+              ORVYN creates thoughtful, lightweight digital products that make
+              everyday technology simpler and more useful. Explore StreamDrop —
+              our free Android video downloader.
+            </p>
+            <div class="hero-actions">
+              <a
+                class="btn btn-primary"
+                data-download
+                href="https://github.com/Banerd205/StreamDropOS-download/releases/download/v1.0.5/streamdrop.apk"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 3v12" />
+                  <path d="m7 10 5 5 5-5" />
+                  <path d="M4 20h16" />
+                </svg>
+                Download StreamDrop <span data-version>v1.0.5</span>
+              </a>
+              <a class="btn btn-secondary" href="#products">
+                Explore products
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14" />
+                  <path d="m13 6 6 6-6 6" />
+                </svg>
+              </a>
+            </div>
+            <ul class="hero-meta">
+              <li>Free &amp; no login</li>
+              <li>Android 7.0+</li>
+              <li>Files stay on your device</li>
+            </ul>
+          </div>
+
+          <div class="hero-visual" aria-hidden="true">
+            <div class="orb-stage">
+              <div class="orb-glow"></div>
+              <div class="orbit o1"></div>
+              <div class="orbit o2"></div>
+              <div class="orb-emblem">
+                <svg viewBox="0 0 120 120"><use href="#orvyn-mark" /></svg>
+              </div>
+              <div class="floating-card">
+                <img src="icon.png" alt="" width="42" height="42" />
+                <div>
+                  <strong>StreamDrop</strong>
+                  <span>Video Downloader · Android</span>
+                </div>
+                <span class="pill available">Available</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Download -->
+      <section class="section" id="download">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <div>
+              <p class="eyebrow">Download</p>
+              <h2>Get StreamDrop for Android</h2>
+              <p class="lead">
+                Paste a video link, pick a real resolution and download. No
+                account, no cloud storage, no unnecessary permissions.
+              </p>
+            </div>
+            <a
+              class="text-link"
+              data-release-link
+              href="https://github.com/Banerd205/StreamDropOS-download/releases"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              View release on GitHub
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14" />
+                <path d="m13 6 6 6-6 6" />
+              </svg>
+            </a>
+          </div>
+
+          <div class="panel download-panel reveal">
+            <div class="download-intro">
+              <div class="app-lockup">
+                <img class="app-icon" src="icon.png" alt="StreamDrop app icon" width="72" height="72" />
+                <div>
+                  <h3>StreamDrop</h3>
+                  <p>Video Downloader</p>
+                </div>
+              </div>
+              <p class="lead">
+                Supports TikTok, Facebook and YouTube links with real available
+                resolutions. Downloads are saved directly to your phone storage
+                and managed in the Library.
+              </p>
+              <ul class="feature-chips" aria-label="Key features">
+                <li>English + Myanmar</li>
+                <li>Light &amp; dark</li>
+                <li>Pause &amp; resume</li>
+                <li>No login</li>
+              </ul>
+            </div>
+
+            <div class="download-details">
+              <div>
+                <div class="detail-grid">
+                  <div class="detail">
+                    <span>Version</span>
+                    <strong data-version>v1.0.5</strong>
+                  </div>
+                  <div class="detail">
+                    <span>Android</span>
+                    <strong data-min-android>7.0 and newer</strong>
+                  </div>
+                  <div class="detail">
+                    <span>File size</span>
+                    <strong data-size>23.4 MB</strong>
+                  </div>
+                  <div class="detail">
+                    <span>Architecture</span>
+                    <strong>arm64 only</strong>
+                  </div>
+                  <div class="detail sha">
+                    <span>SHA-256 checksum</span>
+                    <div class="sha-row">
+                      <code data-sha>cf6d727070d9eb849bdb2afd0fc69c251ea378cefa1d4bf3359f375306726f4f</code>
+                      <button class="copy-btn" id="copy-sha" type="button" aria-label="Copy SHA-256 checksum">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <rect x="8" y="8" width="12" height="12" rx="2" />
+                          <path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" />
+                        </svg>
+                        Copy
+                      </button>
+                    </div>
+                  </div>
+                </div>
+                <p class="fine-print">
+                  The APK is signed with the ORVYN release key. Android may ask
+                  you to allow installing apps from this source — normal for an
+                  APK outside the Play Store. Only download from this page or
+                  the official GitHub release.
+                </p>
+              </div>
+
+              <div>
+                <div class="download-actions">
+                  <a
+                    class="btn btn-primary"
+                    data-download
+                    href="https://github.com/Banerd205/StreamDropOS-download/releases/download/v1.0.5/streamdrop.apk"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M12 3v12" />
+                      <path d="m7 10 5 5 5-5" />
+                      <path d="M4 20h16" />
+                    </svg>
+                    Download APK from GitHub
+                  </a>
+                  <a
+                    class="btn btn-secondary"
+                    data-release-link
+                    href="https://github.com/Banerd205/StreamDropOS-download/releases"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Release notes
+                  </a>
+                </div>
+                <p class="fine-print" data-notes>
+                  Latest: v1.0.5 — production AdMob ids, UMP consent,
+                  privacy policy and website link.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Products -->
+      <section class="section" id="products">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <div>
+              <p class="eyebrow">Our Products</p>
+              <h2>Simple tools. Better experiences.</h2>
+              <p class="lead">
+                Small, focused apps designed to do one thing well — without
+                clutter, accounts or hidden costs.
+              </p>
+            </div>
+          </div>
+
+          <div class="product-grid">
+            <article class="product-card reveal">
+              <div class="product-top">
+                <div class="product-icon streamdrop" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 3v12" />
+                    <path d="m7 10 5 5 5-5" />
+                    <path d="M4 20h16" />
+                  </svg>
+                </div>
+                <span class="pill available">Available</span>
+              </div>
+              <div>
+                <h3>StreamDrop</h3>
+                <p>
+                  A lightweight Android video downloader. Paste a link, choose
+                  a real resolution and save the file straight to your phone.
+                </p>
+              </div>
+              <div class="product-foot">
+                <span class="disabled-link">Android · v1.0.5</span>
+                <a
+                  class="mini-link"
+                  data-download
+                  href="https://github.com/Banerd205/StreamDropOS-download/releases/download/v1.0.5/streamdrop.apk"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Download
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12h14" />
+                    <path d="m13 6 6 6-6 6" />
+                  </svg>
+                </a>
+              </div>
+            </article>
+
+            <article class="product-card reveal">
+              <div class="product-top">
+                <div class="product-icon localdrop" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z" />
+                    <path d="M12 11v6" />
+                    <path d="m9.5 14.5 2.5 2.5 2.5-2.5" />
+                  </svg>
+                </div>
+                <span class="pill soon">Coming Soon</span>
+              </div>
+              <div>
+                <h3>LocalDrop</h3>
+                <p>
+                  Fast, private file transfer between devices on your local
+                  network. No cloud upload needed.
+                </p>
+              </div>
+              <div class="product-foot">
+                <span class="disabled-link">In development</span>
+                <span class="disabled-link">Coming Soon</span>
+              </div>
+            </article>
+
+            <article class="product-card reveal">
+              <div class="product-top">
+                <div class="product-icon player" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M8 5.5v13a1 1 0 0 0 1.52.85l10.2-6.5a1 1 0 0 0 0-1.7L9.52 4.65A1 1 0 0 0 8 5.5Z" />
+                  </svg>
+                </div>
+                <span class="pill soon">Coming Soon</span>
+              </div>
+              <div>
+                <h3>ORVYN Player</h3>
+                <p>
+                  A clean, lightweight video player built for local files and
+                  smooth playback on any screen.
+                </p>
+              </div>
+              <div class="product-foot">
+                <span class="disabled-link">In development</span>
+                <span class="disabled-link">Coming Soon</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- About -->
+      <section class="section" id="about">
+        <div class="wrap">
+          <div class="panel about-panel reveal">
+            <div class="about-copy">
+              <p class="eyebrow">About ORVYN</p>
+              <h2>Software that stays out of your way.</h2>
+              <p class="lead">
+                ORVYN is more than just a software studio — it's a vision to
+                make technology simpler, more useful, and more human.
+              </p>
+              <p class="lead">
+                We create lightweight, practical, and innovative solutions to
+                enhance your daily digital life. Every product is designed to
+                be fast, private, and easy to understand at first glance.
+              </p>
+              <div class="hero-actions">
+                <a class="btn btn-secondary" href="#products">
+                  Our Vision
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12h14" />
+                    <path d="m13 6 6 6-6 6" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+
+            <div class="about-values">
+              <div class="value">
+                <div class="value-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M2.5 12s3.5-6.5 9.5-6.5S21.5 12 21.5 12s-3.5 6.5-9.5 6.5S2.5 12 2.5 12Z" />
+                    <circle cx="12" cy="12" r="2.8" />
+                  </svg>
+                </div>
+                <div>
+                  <h4>Our Vision</h4>
+                  <p>A simpler, smarter, and more connected digital world.</p>
+                </div>
+              </div>
+              <div class="value">
+                <div class="value-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="8.5" />
+                    <circle cx="12" cy="12" r="4.5" />
+                    <circle cx="12" cy="12" r="1" fill="currentColor" stroke="none" />
+                    <path d="M12 3.5v3M20.5 12h-3M12 20.5v-3M3.5 12h3" />
+                  </svg>
+                </div>
+                <div>
+                  <h4>Our Mission</h4>
+                  <p>
+                    Build useful software, empower users, and grow a supportive
+                    tech community.
+                  </p>
+                </div>
+              </div>
+              <div class="value">
+                <div class="value-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 3.5 14.6 8.9l5.9.8-4.3 4.2 1 5.9L12 17l-5.2 2.8 1-5.9-4.3-4.2 5.9-.8L12 3.5Z" />
+                  </svg>
+                </div>
+                <div>
+                  <h4>Our Philosophy</h4>
+                  <p>Simple. Useful. Responsible.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Privacy -->
+      <section class="section" id="privacy">
+        <div class="wrap">
+          <div class="panel privacy-panel reveal">
+            <div class="privacy-copy">
+              <p class="eyebrow">Privacy &amp; Policy</p>
+              <h2>Your Privacy Matters</h2>
+              <p class="lead">
+                At ORVYN, we respect your privacy and are committed to being
+                transparent about how our projects work. StreamDrop has no
+                account, no login and no server that stores your links or
+                downloaded files.
+              </p>
+              <p class="lead">
+                Files are saved directly to your device. Ads are provided by
+                Google AdMob as non-personalized ads; where required by your
+                region, Google's consent form lets you choose, and you can
+                change your choices later from Settings → Ad privacy options.
+              </p>
+              <div class="privacy-actions">
+                <a class="btn btn-primary" href="privacy.html">
+                  Read Full Privacy Policy
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12h14" />
+                    <path d="m13 6 6 6-6 6" />
+                  </svg>
+                </a>
+                <a class="btn btn-secondary" href="privacy.html#myanmar">မြန်မာ</a>
+              </div>
+            </div>
+
+            <div class="privacy-shield">
+              <div class="shield-wrap" aria-hidden="true">
+                <div class="shield-ring"></div>
+                <div class="shield-ring r2"></div>
+                <div class="shield-badge">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 3 5 6v5c0 4.4 2.9 8.2 7 9.5 4.1-1.3 7-5.1 7-9.5V6l-7-3Z" />
+                    <path d="m9 12 2 2 4-4" />
+                  </svg>
+                </div>
+              </div>
+              <h3>Private by design</h3>
+              <p>
+                StreamDrop keeps your downloads local and asks only for the
+                permissions it actually needs.
+              </p>
+              <ul class="trust-list">
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4 10-10" /></svg>
+                  No account or login required
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4 10-10" /></svg>
+                  Files stay on your own device
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4 10-10" /></svg>
+                  Non-personalized ads only
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4 10-10" /></svg>
+                  Download only content you have the right to save
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact -->
+      <section class="section" id="contact">
+        <div class="wrap">
+          <div class="panel contact-panel reveal">
+            <div>
+              <p class="eyebrow">Contact</p>
+              <h2>Questions or feedback?</h2>
+              <p class="lead">
+                Follow StreamDrop updates and reach ORVYN on our Telegram
+                channel, or browse the public download repository on GitHub.
+              </p>
+            </div>
+            <div class="contact-actions">
+              <a
+                class="btn btn-primary"
+                href="https://t.me/OrvynOS"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M21.6 3.2 2.9 10.4c-1.3.5-1.3 1.3-.2 1.6l4.7 1.5 1.8 5.5c.2.6.4.8 1 .8.5 0 .8-.2 1.1-.5l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.7c.3-1.3-.5-1.9-1.5-1.9Z" />
+                </svg>
+                Telegram — ORVYN
+              </a>
+              <a
+                class="btn btn-secondary"
+                href="https://github.com/Banerd205/StreamDropOS-download"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.54-3.88-1.54-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.09 1.77 1.2 1.77 1.2 1.03 1.77 2.7 1.26 3.36.97.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.2-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.75.81 1.2 1.83 1.2 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5Z" />
+                </svg>
+                GitHub
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <div class="footer-brand">
+          <svg class="mark" aria-hidden="true"><use href="#orvyn-mark" /></svg>
+          <div>
+            <strong>ORVYN</strong><br />
+            Independent Software Studio · StreamDrop
+          </div>
+        </div>
+        <ul class="footer-links">
+          <li><a href="#top">Home</a></li>
+          <li><a href="#products">Products</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+          <li><a href="https://t.me/OrvynOS" target="_blank" rel="noopener noreferrer">Telegram</a></li>
+        </ul>
+        <div class="footer-brand">
+          <span>© <span id="year">2026</span> ORVYN · Less Ads. More Freedom. Simple Downloads.</span>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        "use strict";
+
+        var fallback = {
+          versionName: "1.0.5",
+          minAndroid: "7.0",
+          sizeLabel: "23.4 MB",
+          sha256: "cf6d727070d9eb849bdb2afd0fc69c251ea378cefa1d4bf3359f375306726f4f",
+          apkUrl: "https://github.com/Banerd205/StreamDropOS-download/releases/download/v1.0.5/streamdrop.apk",
+          releaseUrl: "https://github.com/Banerd205/StreamDropOS-download/releases",
+          notes: "Latest: v1.0.5 — production AdMob ids, UMP consent, privacy policy and website link."
+        };
+
+        function setText(selector, value) {
+          if (!value) return;
+          document.querySelectorAll(selector).forEach(function (node) {
+            node.textContent = value;
+          });
+        }
+
+        function applyRelease(data) {
+          var version = data.versionName || fallback.versionName;
+          var apkUrl = data.apkUrl || fallback.apkUrl;
+          var releaseUrl = data.releaseUrl || fallback.releaseUrl;
+          setText("[data-version]", "v" + version);
+          setText("[data-size]", data.sizeLabel || fallback.sizeLabel);
+          setText("[data-sha]", data.sha256 || fallback.sha256);
+          setText(
+            "[data-min-android]",
+            (data.minAndroid || fallback.minAndroid) + " and newer"
+          );
+          if (data.notes) {
+            setText("[data-notes]", "Latest: v" + version + " — " + data.notes);
+          }
+          document.querySelectorAll("[data-download]").forEach(function (link) {
+            link.href = apkUrl;
+          });
+          document.querySelectorAll("[data-release-link]").forEach(function (link) {
+            link.href = releaseUrl;
+          });
+        }
+
+        // version.json stays the single source of truth for the newest build.
+        fetch("version.json", { cache: "no-store" })
+          .then(function (response) {
+            if (!response.ok) throw new Error("version.json unavailable");
+            return response.json();
+          })
+          .then(applyRelease)
+          .catch(function () {
+            applyRelease(fallback);
+          });
+
+        // Mobile navigation.
+        var menuButton = document.getElementById("menu-toggle");
+        var navLinks = document.getElementById("nav-links");
+        if (menuButton && navLinks) {
+          menuButton.addEventListener("click", function () {
+            var open = navLinks.classList.toggle("open");
+            menuButton.setAttribute("aria-expanded", open ? "true" : "false");
+            menuButton.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+          });
+          navLinks.querySelectorAll("a").forEach(function (link) {
+            link.addEventListener("click", function () {
+              navLinks.classList.remove("open");
+              menuButton.setAttribute("aria-expanded", "false");
+              menuButton.setAttribute("aria-label", "Open menu");
+            });
+          });
+        }
+
+        // Sticky header state + active section highlight.
+        var header = document.querySelector(".site-header");
+        var navAnchors = Array.prototype.slice.call(
+          document.querySelectorAll(".nav-links a[href^='#']")
+        );
+        var sections = navAnchors
+          .map(function (anchor) {
+            var id = anchor.getAttribute("href").slice(1);
+            return { anchor: anchor, section: document.getElementById(id) };
+          })
+          .filter(function (item) {
+            return item.section;
+          });
+
+        function onScroll() {
+          if (header) header.classList.toggle("scrolled", window.scrollY > 12);
+          var current = sections[0];
+          var y = window.scrollY + 130;
+          sections.forEach(function (item) {
+            if (item.section.offsetTop <= y) current = item;
+          });
+          navAnchors.forEach(function (anchor) {
+            anchor.classList.toggle("active", current && anchor === current.anchor);
+          });
+        }
+        window.addEventListener("scroll", onScroll, { passive: true });
+        onScroll();
+
+        // Copy checksum.
+        var copyButton = document.getElementById("copy-sha");
+        if (copyButton) {
+          copyButton.addEventListener("click", function () {
+            var text = (document.querySelector("[data-sha]") || {}).textContent || "";
+            var done = function () {
+              copyButton.lastChild.textContent = " Copied";
+              window.setTimeout(function () {
+                copyButton.lastChild.textContent = " Copy";
+              }, 1800);
+            };
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(text.trim()).then(done).catch(function () {});
+            } else {
+              var area = document.createElement("textarea");
+              area.value = text.trim();
+              area.style.position = "fixed";
+              area.style.opacity = "0";
+              document.body.appendChild(area);
+              area.select();
+              try {
+                document.execCommand("copy");
+                done();
+              } catch (error) {}
+              document.body.removeChild(area);
+            }
+          });
+        }
+
+        // Subtle reveal on scroll, disabled when reduced motion is requested.
+        // If anything goes wrong, all content is shown immediately.
+        var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        var reveals = Array.prototype.slice.call(document.querySelectorAll(".reveal"));
+        function showAllReveals() {
+          reveals.forEach(function (element) {
+            element.classList.add("visible");
+          });
+        }
+        if (reduceMotion || !("IntersectionObserver" in window)) {
+          showAllReveals();
+        } else {
+          try {
+            var observer = new IntersectionObserver(
+              function (entries) {
+                entries.forEach(function (entry) {
+                  if (entry.isIntersecting) {
+                    entry.target.classList.add("visible");
+                    observer.unobserve(entry.target);
+                  }
+                });
+              },
+              { threshold: 0.01 }
+            );
+            reveals.forEach(function (element) {
+              observer.observe(element);
+            });
+            // Safety net: never leave content hidden if the observer does not fire.
+            window.setTimeout(showAllReveals, 2500);
+          } catch (error) {
+            showAllReveals();
+          }
+        }
+
+        var year = document.getElementById("year");
+        if (year) year.textContent = String(new Date().getFullYear());
+      })();
+    </script>
+  </body>
+</html>
