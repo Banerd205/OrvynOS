@@ -1,11 +1,12 @@
 {
-  "versionCode": 6,
-  "versionName": "1.0.5",
-  "apkUrl": "https://github.com/Banerd205/OrvynOS/releases/download/v1.0.5/streamdrop.apk",
+  "versionCode": 7,
+  "versionName": "1.0.6",
+  "minSupportedVersionCode": 7,
+  "apkUrl": "https://github.com/Banerd205/OrvynOS/releases/download/v1.0.6/streamdrop.apk",
   "releaseUrl": "https://github.com/Banerd205/OrvynOS/releases",
-  "sha256": "4fe9e226d8375396faf832f7a9db4dd8e6aa99e7594c48aebb9b5808ccaf123c",
-  "sizeLabel": "23.4 MB",
+  "sha256": "5401d262475dfd32859712f747092d03bd399a2e27b5ed42c5aac37d30ed04bb",
+  "sizeLabel": "23.5 MB",
   "minAndroid": "7.0",
-  "notes": "Production AdMob ids, UMP consent, privacy policy and website link",
-  "releasedAt": "2026-12-17"
+  "notes": "In-app update check and installer, production AdMob ids, UMP consent and privacy policy",
+  "releasedAt": "2026-12-18"
 }
