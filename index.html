@@ -869,6 +869,150 @@
         line-height: 1.6;
       }
 
+      /* ---------- Flux download ---------- */
+
+      #flux-download {
+        scroll-margin-top: 96px;
+      }
+
+      .flux-card {
+        position: relative;
+      }
+
+      .flux-card .mini-link::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: var(--radius);
+      }
+
+      .platform-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      .platform-card {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        padding: 24px;
+        border-radius: var(--radius);
+        border: 1px solid var(--line);
+        background: linear-gradient(160deg, rgba(20, 34, 62, 0.76), rgba(8, 15, 29, 0.88));
+        transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+      }
+
+      .platform-card:hover {
+        transform: translateY(-3px);
+        border-color: rgba(139, 178, 255, 0.35);
+        box-shadow: 0 22px 48px rgba(0, 0, 0, 0.32);
+      }
+
+      .platform-top {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .platform-icon {
+        flex: 0 0 auto;
+        display: grid;
+        place-items: center;
+        width: 46px;
+        height: 46px;
+        border-radius: 14px;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        color: #fff;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 10px 22px rgba(0, 0, 0, 0.24);
+      }
+
+      .platform-icon svg {
+        width: 23px;
+        height: 23px;
+      }
+
+      .platform-icon.macos {
+        background: linear-gradient(145deg, #8fb4ff, #3d63d8);
+      }
+
+      .platform-icon.windows {
+        background: linear-gradient(145deg, #4cc9ff, #1c7ed6);
+      }
+
+      .platform-icon.android {
+        background: linear-gradient(145deg, #5ee08a, #1c9e58);
+      }
+
+      .platform-icon.ios {
+        background: linear-gradient(145deg, #a8b6d8, #5a6b92);
+      }
+
+      .platform-card h3 {
+        font-size: 18px;
+      }
+
+      .platform-meta {
+        margin: 4px 0 0;
+        color: var(--muted-2);
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+      }
+
+      .platform-card > p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.65;
+      }
+
+      .platform-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: auto;
+        padding-top: 4px;
+      }
+
+      .platform-actions .btn {
+        flex: 1 1 200px;
+        min-height: 44px;
+        padding: 0 16px;
+        border-radius: 14px;
+        font-size: 13px;
+      }
+
+      .platform-links {
+        margin: 0;
+        color: var(--muted-2);
+        font-size: 11.5px;
+        line-height: 1.8;
+      }
+
+      .platform-links a {
+        color: #a9c5ff;
+        text-decoration: underline;
+        text-underline-offset: 2px;
+      }
+
+      .platform-links a:hover,
+      .platform-links a:focus-visible {
+        color: #fff;
+      }
+
+      .flux-notes a {
+        color: #a9c5ff;
+        text-decoration: underline;
+        text-underline-offset: 2px;
+      }
+
+      .flux-notes a:hover,
+      .flux-notes a:focus-visible {
+        color: #fff;
+      }
+
       /* ---------- Products ---------- */
 
       .product-grid {
@@ -1359,6 +1503,9 @@
         .product-grid {
           grid-template-columns: 1fr;
         }
+        .platform-grid {
+          grid-template-columns: 1fr;
+        }
         .contact-panel {
           flex-direction: column;
           align-items: flex-start;
@@ -1676,6 +1823,188 @@
         </div>
       </section>
 
+      <!-- Flux Download -->
+      <section class="section" id="flux-download">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <div>
+              <p class="eyebrow">Flux · Download</p>
+              <h2>Choose your device</h2>
+              <p class="lead">
+                Flux v1.0.0 is free for Mac, Windows, Android and iPhone/iPad.
+                Pick your platform to download. No account, no ads, no cloud.
+              </p>
+            </div>
+            <a
+              class="text-link"
+              href="https://github.com/Banerd205/OrvynOS/releases/tag/flux-v1.0.0"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              View Flux release on GitHub
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14" />
+                <path d="m13 6 6 6-6 6" />
+              </svg>
+            </a>
+          </div>
+
+          <div class="platform-grid">
+            <article class="platform-card reveal">
+              <div class="platform-top">
+                <div class="platform-icon macos" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="4" width="18" height="12" rx="2" />
+                    <path d="M8 20h8" />
+                    <path d="M12 16v4" />
+                  </svg>
+                </div>
+                <div>
+                  <h3>Mac</h3>
+                  <p class="platform-meta">macOS 12.0+ · ZIP · 20.6 MB</p>
+                </div>
+              </div>
+              <p>
+                Universal macOS app, ad-hoc signed. If macOS blocks the first
+                launch, right-click Flux and choose Open.
+              </p>
+              <div class="platform-actions">
+                <a
+                  class="btn btn-primary"
+                  href="https://github.com/Banerd205/OrvynOS/releases/download/flux-v1.0.0/flux-macos.zip"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 3v12" />
+                    <path d="m7 10 5 5 5-5" />
+                    <path d="M4 20h16" />
+                  </svg>
+                  Download for Mac
+                </a>
+              </div>
+            </article>
+
+            <article class="platform-card reveal">
+              <div class="platform-top">
+                <div class="platform-icon windows" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="3" width="7" height="7" rx="1" />
+                    <rect x="14" y="3" width="7" height="7" rx="1" />
+                    <rect x="3" y="14" width="7" height="7" rx="1" />
+                    <rect x="14" y="14" width="7" height="7" rx="1" />
+                  </svg>
+                </div>
+                <div>
+                  <h3>Windows</h3>
+                  <p class="platform-meta">Windows 10/11 (64-bit) · ZIP · 13.9 MB</p>
+                </div>
+              </div>
+              <p>
+                Portable Windows app. Unzip the folder and run
+                <code>flux.exe</code>.
+              </p>
+              <div class="platform-actions">
+                <a
+                  class="btn btn-primary"
+                  href="https://github.com/Banerd205/OrvynOS/releases/download/flux-v1.0.0/flux-windows.zip"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 3v12" />
+                    <path d="m7 10 5 5 5-5" />
+                    <path d="M4 20h16" />
+                  </svg>
+                  Download for Windows
+                </a>
+              </div>
+            </article>
+
+            <article class="platform-card reveal">
+              <div class="platform-top">
+                <div class="platform-icon android" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="6" y="2" width="12" height="20" rx="2.5" />
+                    <path d="M11 18h2" />
+                  </svg>
+                </div>
+                <div>
+                  <h3>Android</h3>
+                  <p class="platform-meta">Android 7.0+ · APK · 27.0 MB</p>
+                </div>
+              </div>
+              <p>
+                arm64 build for most Android phones, signed with the ORVYN
+                release key. Allow install from this source when asked.
+              </p>
+              <div class="platform-actions">
+                <a
+                  class="btn btn-primary"
+                  href="https://github.com/Banerd205/OrvynOS/releases/download/flux-v1.0.0/flux-android-arm64-v8a.apk"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 3v12" />
+                    <path d="m7 10 5 5 5-5" />
+                    <path d="M4 20h16" />
+                  </svg>
+                  Download Android APK
+                </a>
+              </div>
+              <p class="platform-links">
+                Other builds:
+                <a href="https://github.com/Banerd205/OrvynOS/releases/download/flux-v1.0.0/flux.apk" target="_blank" rel="noopener noreferrer">Universal (72 MB)</a> ·
+                <a href="https://github.com/Banerd205/OrvynOS/releases/download/flux-v1.0.0/flux-android-armeabi-v7a.apk" target="_blank" rel="noopener noreferrer">ARMv7 (23 MB)</a> ·
+                <a href="https://github.com/Banerd205/OrvynOS/releases/download/flux-v1.0.0/flux-android-x86_64.apk" target="_blank" rel="noopener noreferrer">x86_64 (29 MB)</a>
+              </p>
+            </article>
+
+            <article class="platform-card reveal">
+              <div class="platform-top">
+                <div class="platform-icon ios" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="7" y="2" width="10" height="20" rx="2.5" />
+                    <path d="M11 18h2" />
+                  </svg>
+                </div>
+                <div>
+                  <h3>iPhone &amp; iPad</h3>
+                  <p class="platform-meta">iOS/iPadOS 15.0+ · IPA · 9.1 MB</p>
+                </div>
+              </div>
+              <p>
+                Unsigned IPA for sideloading with AltStore, Sideloadly or Xcode.
+                This is not an App Store build.
+              </p>
+              <div class="platform-actions">
+                <a
+                  class="btn btn-primary"
+                  href="https://github.com/Banerd205/OrvynOS/releases/download/flux-v1.0.0/flux-ios-unsigned.ipa"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 3v12" />
+                    <path d="m7 10 5 5 5-5" />
+                    <path d="M4 20h16" />
+                  </svg>
+                  Download iOS IPA
+                </a>
+              </div>
+            </article>
+          </div>
+
+          <p class="fine-print flux-notes reveal">
+            All Flux downloads are hosted on the official ORVYN GitHub release.
+            Verify files with
+            <a href="https://github.com/Banerd205/OrvynOS/releases/download/flux-v1.0.0/flux-SHA256SUMS.txt" target="_blank" rel="noopener noreferrer">flux-SHA256SUMS.txt</a>.
+            Read the <a href="flux-privacy.html">Flux Privacy Policy</a>.
+          </p>
+        </div>
+      </section>
+
       <!-- Products -->
       <section class="section" id="products">
         <div class="wrap">
@@ -1727,7 +2056,7 @@
               </div>
             </article>
 
-            <article class="product-card reveal">
+            <article class="product-card flux-card reveal">
               <div class="product-top">
                 <div class="product-icon flux" aria-hidden="true">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -1749,13 +2078,8 @@
               </div>
               <div class="product-foot">
                 <span class="disabled-link">Android · v1.0.0 · Free</span>
-                <a
-                  class="mini-link"
-                  href="https://github.com/Banerd205/OrvynOS/releases/download/flux-v1.0.0/flux-android-arm64-v8a.apk"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Download
+                <a class="mini-link" href="#flux-download">
+                  Choose platform
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M5 12h14" />
                     <path d="m13 6 6 6-6 6" />
