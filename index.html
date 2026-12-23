@@ -991,6 +991,41 @@
         line-height: 1.8;
       }
 
+      .install-steps {
+        padding: 12px 13px;
+        border-radius: var(--radius-sm);
+        border: 1px solid rgba(255, 196, 120, 0.24);
+        background: rgba(226, 174, 85, 0.07);
+        color: #d6dff2;
+        font-size: 11.5px;
+        line-height: 1.65;
+      }
+
+      .install-steps strong {
+        display: block;
+        margin-bottom: 4px;
+        color: #ffe2b3;
+        font-size: 11.5px;
+      }
+
+      .install-steps ol {
+        margin: 0;
+        padding-left: 17px;
+      }
+
+      .install-steps code {
+        display: inline-block;
+        margin-top: 5px;
+        padding: 4px 7px;
+        border-radius: 7px;
+        border: 1px solid var(--line);
+        background: rgba(5, 11, 23, 0.65);
+        color: #cfe0ff;
+        font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+        font-size: 10.5px;
+        word-break: break-all;
+      }
+
       .platform-links a {
         color: #a9c5ff;
         text-decoration: underline;
@@ -1865,9 +1900,21 @@
                 </div>
               </div>
               <p>
-                Universal macOS app, ad-hoc signed. If macOS blocks the first
-                launch, right-click Flux and choose Open.
+                Universal macOS app, ad-hoc signed. It is not notarized by
+                Apple, so macOS may warn that it cannot verify Flux or mention
+                malware — that is Gatekeeper blocking an unidentified app, not
+                a malware detection.
               </p>
+              <div class="install-steps">
+                <strong>To open it on macOS 15 or later</strong>
+                <ol>
+                  <li>Try opening Flux once, then click Done.</li>
+                  <li>Open System Settings → Privacy &amp; Security.</li>
+                  <li>Under Security, click Open Anyway and confirm.</li>
+                </ol>
+                Or, after moving Flux to Applications, run:
+                <code>xattr -dr com.apple.quarantine /Applications/Flux.app</code>
+              </div>
               <div class="platform-actions">
                 <a
                   class="btn btn-primary"
