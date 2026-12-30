@@ -8,7 +8,7 @@ Our apps:
 
 - Website: https://banerd205.github.io/OrvynOS/
 - Download StreamDrop: https://github.com/Banerd205/OrvynOS/releases/tag/v1.0.6
-- Download Flux: https://github.com/Banerd205/OrvynOS/releases/tag/flux-v1.0.1
+- Download Flux: https://github.com/Banerd205/OrvynOS/releases/tag/flux-v1.0.2
 - StreamDrop Privacy Policy: https://banerd205.github.io/OrvynOS/privacy.html
 - Flux Privacy Policy: https://banerd205.github.io/OrvynOS/flux-privacy.html
 - Telegram: https://t.me/OrvynOS
